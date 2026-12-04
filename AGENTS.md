@@ -45,6 +45,12 @@ There is no automated test suite yet.
 
 ## Rules
 
+- Runtime target: Node 22 (`@tsconfig/node22`, `@types/node` ^22). Homey 12.9+ runs apps on Node 22,
+  13.x on Node 24. Keep `@types/node` at 22 so the compiler rejects newer APIs; local tooling may
+  run any newer Node. `compatibility` stays `>=12.5.0` (12.5–12.8 run Node 18, but crash reports
+  show no users there), so avoid Node 20/22-only APIs where an alternative is easy.
+  `useDefineForClassFields: false` keeps the pre-ES2022 field semantics: native class fields would
+  reset `field!: T` declarations to `undefined` after the Homey SDK constructor has run.
 - Never rename driver IDs or driver folders: paired devices are bound to them.
 - The device store (`deviceWithOwner`, legacy `device`) survives app updates. Keep the wire format;
   a shape change needs a migration in `onInit()` that keeps the old key.

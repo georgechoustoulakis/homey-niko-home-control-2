@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 22 (same as CI)
+- Node.js 24 or newer for the tooling (Homey CLI requirement). The app itself targets Node 22, see AGENTS.md
 - Homey CLI: `npm i -g homey`, then `homey login`
 - A Homey Pro and a Niko installation with a Hobby API token, for running the app
 
